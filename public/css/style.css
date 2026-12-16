@@ -308,6 +308,86 @@ a:hover {
     background-color: #e2e8f0;
 }
 
+.btn-outline-light {
+    background-color: transparent;
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.45);
+}
+
+.btn-outline-light:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+    border-color: #ffffff;
+}
+
+.btn-block {
+    width: 100%;
+    padding: 0.7rem 1rem;
+}
+
+.nav-user {
+    color: #cbd5e1;
+    font-size: 0.88rem;
+    font-weight: 500;
+    padding: 0 0.25rem;
+}
+
+/* Auth Pages (Login / Register) */
+.auth-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 1.5rem 0;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 2rem;
+}
+
+.auth-header {
+    margin-bottom: 1.5rem;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+}
+
+.checkbox-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.demo-credentials {
+    margin-top: 1.25rem;
+    padding: 0.85rem 1rem;
+    background-color: #f1f5f9;
+    border: 1px dashed #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.demo-credentials code {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.auth-footer {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
 /* Alerts & Flash Messages */
 .alert {
     padding: 0.9rem 1.15rem;

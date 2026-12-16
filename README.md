@@ -9,6 +9,7 @@ A clean, simple, and fully functional **Laravel + MySQL** CRUD web application f
 ### Normal Explanation
 The **Scholarship Application Tracker** lets students or administrators record, view, search, filter, update, and delete scholarship applications stored permanently in a **MySQL** database.
 
+- **Login Wall (Session Auth)**: All scholarship pages are protected behind Laravel's `auth` middleware. Sign in with the seeded demo account (`admin@scholarshiptracker.test` / `password123`) or register a new account.
 - **Create**: Add a new scholarship application with applicant name, scholarship name, provider, grant amount (PHP), deadline, status, and notes.
 - **Read**: View all applications in a responsive dashboard table (with summary cards, keyword search, and status filter) or click **View** to inspect one full record.
 - **Update**: Either change the **Status** immediately via the color-coded inline dropdown on the table/detail page (`PATCH`), or click **Edit** to update all fields (`PUT`).
@@ -115,7 +116,9 @@ Make sure you have these installed on your computer:
    ```bash
    php artisan serve
    ```
-   Open **[http://127.0.0.1:8000](http://127.0.0.1:8000)** in your browser. It automatically redirects to `/scholarships` with the 6 sample scholarship records ready to use.
+   Open **[http://127.0.0.1:8000](http://127.0.0.1:8000)** in your browser. You will be redirected to `/login`. Sign in with the seeded demo account (or click **Register** to create your own):
+   - **Email**: `admin@scholarshiptracker.test`
+   - **Password**: `password123`
 
 8. **Run automated tests (optional)**
    ```bash
@@ -233,6 +236,12 @@ Make sure you have these installed on your computer:
 
 ---
 
-### 12. `tests/Feature/ScholarshipApplicationCrudTest.php`
+### 12. `app/Http/Controllers/AuthController.php` & `resources/views/auth/{login,register}.blade.php`
+- **What they do**: Implement the session-based login wall using Laravel's built-in `Auth` facade and `users` table (`GET/POST /login`, `GET/POST /register`, `POST /logout`), with `guest` and `auth` route middleware in `routes/web.php`.
+- **Caveman 🪨**: *"Cave now have guard at door! Stranger cannot peek at scholarship papers. Show right email + password (or make new account), guard open gate. Click Logout, guard lock gate behind you."*
+
+---
+
+### 13. `tests/Feature/ScholarshipApplicationCrudTest.php` & `tests/Feature/AuthenticationTest.php`
 - **What it does**: Automated PHPUnit feature tests verifying all CRUD operations (`GET /`, `index`, `create`, `store`, `show`, `edit`, `update`, `updateStatus`, `destroy`), validation errors, redirects, flash messages, and database assertions.
 - **Caveman 🪨**: *"Robot tester. Run `php artisan test` and robot click every button in 1 second to prove nothing is broken."*

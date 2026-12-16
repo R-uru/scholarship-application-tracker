@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\ScholarshipApplication;
+use App\Models\User;
 use Database\Seeders\ScholarshipApplicationSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -10,6 +11,13 @@ use Tests\TestCase;
 class ScholarshipApplicationCrudTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->actingAs(User::factory()->create());
+    }
 
     public function test_root_redirects_to_scholarships_index_and_displays_seeded_records(): void
     {

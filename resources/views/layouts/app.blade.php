@@ -13,8 +13,18 @@
                 Scholarship Application Tracker
             </a>
             <nav class="nav-links" aria-label="Main navigation">
-                <a href="{{ route('scholarships.index') }}" class="nav-link">All Applications</a>
-                <a href="{{ route('scholarships.create') }}" class="btn btn-accent">+ Add Application</a>
+                @auth
+                    <a href="{{ route('scholarships.index') }}" class="nav-link">All Applications</a>
+                    <a href="{{ route('scholarships.create') }}" class="btn btn-accent">+ Add Application</a>
+                    <span class="nav-user">{{ auth()->user()->name }}</span>
+                    <form method="POST" action="{{ route('logout') }}" class="inline-form">
+                        @csrf
+                        <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
+                    </form>
+                @else
+                    <a href="{{ route('login') }}" class="nav-link">Sign In</a>
+                    <a href="{{ route('register') }}" class="btn btn-accent">Register</a>
+                @endauth
             </nav>
         </div>
     </header>
