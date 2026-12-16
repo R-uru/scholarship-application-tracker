@@ -15,7 +15,6 @@
             <nav class="nav-links" aria-label="Main navigation">
                 @auth
                     <a href="{{ route('scholarships.index') }}" class="nav-link">All Applications</a>
-                    <a href="{{ route('scholarships.create') }}" class="btn btn-accent">+ Add Application</a>
                     <span class="nav-user">{{ auth()->user()->name }}</span>
                     <form method="POST" action="{{ route('logout') }}" class="inline-form">
                         @csrf
